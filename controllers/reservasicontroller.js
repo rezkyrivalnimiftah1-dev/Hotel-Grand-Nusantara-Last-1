@@ -14,7 +14,7 @@ const fail = (connection, res, statusCode, message, errorDetail = null) => {
     });
 };
 
-// ===================== CREATE RESERVASI =====================
+// ===================== CREATE POST RESERVASI =====================
 const createReservasi = (req, res) => {
     const {
         id_tamu,
@@ -79,7 +79,7 @@ const createReservasi = (req, res) => {
                 SELECT id_kamar, nomor_kamar 
                 FROM kamar 
                 WHERE id_tipe_kamar = ? 
-                  AND LOWER(status) = 'tersedia'
+                  AND LOWER(status) IN ( 'available', 'occupied', 'maintenance', 'cleaning' )
                 ORDER BY RAND() 
                 LIMIT 1
             `;
@@ -148,7 +148,7 @@ const createReservasi = (req, res) => {
 
                         // --- 5B. UBAH STATUS KAMAR TERPILIH MENJADI 'terisi' ---
                         connection.query(
-                            "UPDATE kamar SET status = 'terisi' WHERE id_kamar = ?",
+                            "UPDATE kamar SET status = 'occupied' WHERE id_kamar = ?",
                             [idKamarNum],
                             (errUpdateKamar) => {
                                 if (errUpdateKamar) {

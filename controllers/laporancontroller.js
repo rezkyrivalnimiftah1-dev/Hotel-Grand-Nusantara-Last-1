@@ -1,6 +1,6 @@
 const db = require('../config/db');
 
-// Laporan: Total pendapatan & jumlah transaksi berdasarkan rentang tanggal
+// Laporan: Total pendapatan & jumlah transaksi berdasarkan rentang tanggal GET
 const getLaporanPembayaran = (req, res) => {
   // Ambil query parameter dari URL (misal: ?start=2023-10-01&end=2023-10-31)
   const { start, end } = req.query;
